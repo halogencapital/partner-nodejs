@@ -321,6 +321,42 @@ export namespace Partner {
 		voucherCode?: string
 	}
 
+	/** ClientFollowUp represents a follow-up request associated with a client. */
+	export interface ClientFollowUp {
+		/** ID is the ID of the follow-up request. */
+		id: string
+		/** ClientID is the ID of the client associated with the follow-up request. */
+		clientId: string
+		/** Status is the current status of the follow-up request. */
+		status: string
+		/** ExpiryDate is the date on which the follow-up request expires. */
+		expiryDate: string
+		/** Remark is the general remark associated with the follow-up request. */
+		remark: string
+		/** CreatedAt is the date and time the follow-up request was created. */
+		createdAt: string
+		/** CompletedAt is the date and time the follow-up request was completed. */
+		completedAt: string
+		/** CancelledAt is the date and time the follow-up request was cancelled. */
+		cancelledAt: string
+		/** Fields contains the client fields associated with the follow-up request. */
+		fields: ClientFollowUpField[]
+	}
+
+	/** ClientFollowUpField represents a client field associated with a follow-up request. */
+	export interface ClientFollowUpField {
+		/** Field is the name of the field requiring a follow-up. */
+		field: string
+		/** Remark provides details or instructions for the field. */
+		remark: string
+		/** ExistingValue is the value of the field when the follow-up request was created. */
+		existingValue: string
+		/** NewValue is the value submitted in response to the follow-up. */
+		newValue?: string
+		/** UpdatedAt is the date and time the field was updated. */
+		updatedAt?: string
+	}
+
 	/** Consent represents a consent item required for a client request. */
 	export interface Consent {
 		/** Name is the consent identifier. */
@@ -1113,6 +1149,28 @@ export namespace Partner {
 		bankAccounts: BankAccount[]
 	}
 
+	/** ListClientFollowUpsInput is the input for listing client follow-up requests. */
+	export interface ListClientFollowUpsInput {
+		/** ClientID is the ID of the client whose follow-up requests are being listed.
+		 *
+		 * Required.
+		 */
+		clientId: string
+		/** Status filters follow-up requests by status.
+		 * Must be one of "pending", "completed", or "cancelled".
+		 * If omitted, follow-up requests of all statuses are returned.
+		 *
+		 * Optional.
+		 */
+		status?: string
+	}
+
+	/** ListClientFollowUpsOutput contains the client's follow-up requests. */
+	export interface ListClientFollowUpsOutput {
+		/** ClientFollowUps is the list of follow-up requests associated with the client. */
+		clientFollowUps: ClientFollowUp[]
+	}
+
 	/** ListClientsInput contains parameters for filtering and paginating clients referred by an MR client. */
 	export interface ListClientsInput {
 		/** ExactMatchCode reports whether only clients with the exact MR referral code should be returned.
@@ -1556,6 +1614,21 @@ export namespace Partner {
 		createdBy: string
 	}
 
+	/** SimulateClientFollowUpInput is the input for simulating a client follow-up request. */
+	export interface SimulateClientFollowUpInput {
+		/** ClientID is the ID of the client for whom the follow-up request is simulated.
+		 *
+		 * Required.
+		 */
+		clientId: string
+	}
+
+	/** SimulateClientFollowUpOutput contains the simulated follow-up request details. */
+	export interface SimulateClientFollowUpOutput {
+		/** FollowUpID is the ID of the generated follow-up request. */
+		followUpId: string
+	}
+
 	/** SimulateCompleteDuitnowPaymentInput is the input for simulating the
 	 * completion of a DuitNow payment.
 	 */
@@ -1707,6 +1780,26 @@ export namespace Partner {
 	export interface SimulateUpdateClientBankAccountStatusVerifiedOutput {
 	}
 
+	/** SimulateUpdateClientFollowUpStatusCancelledInput is the input for simulating
+	 * the cancellation of a client follow-up request.
+	 */
+	export interface SimulateUpdateClientFollowUpStatusCancelledInput {
+		/** FollowUpID is the ID of the follow-up request.
+		 *
+		 * Required.
+		 */
+		followUpId: string
+		/** ClientID is the ID of the client associated with the follow-up request.
+		 *
+		 * Required.
+		 */
+		clientId: string
+	}
+
+	/** SimulateUpdateClientFollowUpStatusCancelledOutput is the response for a successful simulated cancellation. */
+	export interface SimulateUpdateClientFollowUpStatusCancelledOutput {
+	}
+
 	/** SimulateUpdateClientRequestStatusApprovedInput is the input for simulating
 	 * a client deposit or withdrawal request being approved.
 	 */
@@ -1836,6 +1929,53 @@ export namespace Partner {
 		 * Required.
 		 */
 		returnExpectations: string
+	}
+
+	/** UpdateClientFollowUpFieldInput is the input for updating a client follow-up field. */
+	export interface UpdateClientFollowUpFieldInput {
+		/** ClientID is the ID of the client associated with the follow-up request.
+		 *
+		 * Required.
+		 */
+		clientId: string
+		/** FollowUpID is the ID of the follow-up request.
+		 *
+		 * Required.
+		 */
+		followUpId: string
+		/** Field is the name of the follow-up field to update.
+		 *
+		 * Required.
+		 */
+		field: string
+		/** NewValue is the value to submit for the follow-up field.
+		 * For fields that accept multiple values, provide a comma-separated string.
+		 *
+		 * Required.
+		 */
+		newValue: string
+	}
+
+	/** UpdateClientFollowUpFieldOutput is the response for a successful follow-up field update. */
+	export interface UpdateClientFollowUpFieldOutput {
+	}
+
+	/** UpdateClientFollowUpStatusSubmittedInput is the input for submitting a client follow-up request. */
+	export interface UpdateClientFollowUpStatusSubmittedInput {
+		/** ClientID is the ID of the client associated with the follow-up request.
+		 *
+		 * Required.
+		 */
+		clientId: string
+		/** FollowUpID is the ID of the follow-up request.
+		 *
+		 * Required.
+		 */
+		followUpId: string
+	}
+
+	/** UpdateClientFollowUpStatusSubmittedOutput is the response for a successful follow-up submission. */
+	export interface UpdateClientFollowUpStatusSubmittedOutput {
 	}
 
 	/** UpdateSettlementBatchStatusSubmittedInput is the input for submitting a
@@ -2461,6 +2601,32 @@ export namespace Partner {
 			return this.query<ListClientBankAccountsInput, ListClientBankAccountsOutput>("list_client_bank_accounts", input, options)
 		}
 
+		/** ListClientFollowUps lists follow-up requests associated with the specified client, ordered from newest to oldest.
+		 *
+		 * If a follow-up request is pending, update the requested fields (updateClientFollowUpField) as applicable.
+		 *
+		 * Some follow-up fields are only applicable based on the values provided for other fields.
+		 * For example, otherSourceOfWealth is only applicable when sourceOfWealth includes "other".
+		 *
+		 * Errors:
+		 *   - ErrExpiredApiKey
+		 *   - ErrExpiredAuthToken
+		 *   - ErrInternal
+		 *   - ErrInvalidAuthSignature
+		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidHeader
+		 *   - ErrInvalidParameter
+		 *   - ErrInvalidPublicKey
+		 *   - ErrInvalidRoute
+		 *   - ErrMissingHeader
+		 *   - ErrMissingParameter
+		 *   - ErrRateLimitExceeded
+		 *   - ErrUnauthorizedIPAddress
+		 */
+		async listClientFollowUps(input: ListClientFollowUpsInput, options?: QueryOptions) : Promise<ListClientFollowUpsOutput> {
+			return this.query<ListClientFollowUpsInput, ListClientFollowUpsOutput>("list_client_follow_ups", input, options)
+		}
+
 		/** ListClients lists clients referred by an MR client with optional filtering, sorting and pagination.
 		 *
 		 * Errors:
@@ -2700,6 +2866,30 @@ export namespace Partner {
 			return this.query<ListWebhookEventsInput, ListWebhookEventsOutput>("list_webhook_events", input, options)
 		}
 
+		/** SimulateClientFollowUp simulates a follow-up request with predefined fields for a pending client application.
+		 *
+		 * Upon successful creation, Halogen sends a client_followup webhook event.
+		 *
+		 * Errors:
+		 *   - ErrExpiredApiKey
+		 *   - ErrExpiredAuthToken
+		 *   - ErrInternal
+		 *   - ErrInvalidAuthSignature
+		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidHeader
+		 *   - ErrInvalidParameter
+		 *   - ErrInvalidPublicKey
+		 *   - ErrInvalidRoute
+		 *   - ErrMissingHeader
+		 *   - ErrMissingParameter
+		 *   - ErrOperationNotAllowed
+		 *   - ErrRateLimitExceeded
+		 *   - ErrUnauthorizedIPAddress
+		 */
+		async simulateClientFollowUp(input: SimulateClientFollowUpInput, options?: RequestOptions) : Promise<SimulateClientFollowUpOutput> {
+			return this.command<SimulateClientFollowUpInput, SimulateClientFollowUpOutput>("simulate_client_follow_up", input, options)
+		}
+
 		/** SimulateCompleteDuitnowPayment simulates completing a DuitNow payment for a
 		 * deposit request.
 		 *
@@ -2900,6 +3090,28 @@ export namespace Partner {
 			return this.command<SimulateUpdateClientBankAccountStatusVerifiedInput, SimulateUpdateClientBankAccountStatusVerifiedOutput>("simulate_update_client_bank_account_status_verified", input, options)
 		}
 
+		/** SimulateUpdateClientFollowUpStatusCancelled simulates the cancellation of a client follow-up request.
+		 *
+		 * [info] This API is available only in the spot environment.
+		 *
+		 * Errors:
+		 *   - ErrExpiredApiKey
+		 *   - ErrExpiredAuthToken
+		 *   - ErrInternal
+		 *   - ErrInvalidAuthSignature
+		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidHeader
+		 *   - ErrInvalidPublicKey
+		 *   - ErrInvalidRoute
+		 *   - ErrMissingHeader
+		 *   - ErrMissingParameter
+		 *   - ErrRateLimitExceeded
+		 *   - ErrUnauthorizedIPAddress
+		 */
+		async simulateUpdateClientFollowUpStatusCancelled(input: SimulateUpdateClientFollowUpStatusCancelledInput, options?: RequestOptions) : Promise<SimulateUpdateClientFollowUpStatusCancelledOutput> {
+			return this.command<SimulateUpdateClientFollowUpStatusCancelledInput, SimulateUpdateClientFollowUpStatusCancelledOutput>("simulate_update_client_follow_up_status_cancelled", input, options)
+		}
+
 		/** SimulateUpdateClientRequestStatusApproved simulates approving a client deposit
 		 * or withdrawal request.
 		 *
@@ -3074,6 +3286,58 @@ export namespace Partner {
 		 */
 		async simulateUpdateSettlementBatchStatusApproved(input: SimulateUpdateSettlementBatchStatusApprovedInput, options?: RequestOptions) : Promise<SimulateUpdateSettlementBatchStatusApprovedOutput> {
 			return this.command<SimulateUpdateSettlementBatchStatusApprovedInput, SimulateUpdateSettlementBatchStatusApprovedOutput>("simulate_update_settlement_batch_status_approved", input, options)
+		}
+
+		/** UpdateClientFollowUpField updates a field associated with a client follow-up request.
+		 *
+		 * To complete a client follow-up request:
+		 *
+		 *  1. List client follow-ups (listClientFollowUps) to retrieve the follow-up ID and requested fields.
+		 *  2. Update each applicable follow-up field individually.
+		 *  3. Once all applicable fields have been updated, submit the follow-up request (updateClientFollowUpStatusSubmitted).
+		 *
+		 * Errors:
+		 *   - ErrExpiredApiKey
+		 *   - ErrExpiredAuthToken
+		 *   - ErrInternal
+		 *   - ErrInvalidAuthSignature
+		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidHeader
+		 *   - ErrInvalidParameter
+		 *   - ErrInvalidPublicKey
+		 *   - ErrInvalidRoute
+		 *   - ErrMissingHeader
+		 *   - ErrMissingParameter
+		 *   - ErrOperationNotAllowed
+		 *   - ErrRateLimitExceeded
+		 *   - ErrUnauthorizedIPAddress
+		 */
+		async updateClientFollowUpField(input: UpdateClientFollowUpFieldInput, options?: RequestOptions) : Promise<UpdateClientFollowUpFieldOutput> {
+			return this.command<UpdateClientFollowUpFieldInput, UpdateClientFollowUpFieldOutput>("update_client_follow_up_field", input, options)
+		}
+
+		/** UpdateClientFollowUpStatusSubmitted submits a client follow-up request.
+		 *
+		 * Before submitting, update the applicable follow-up fields (updateClientFollowUpField).
+		 * Upon successful submission, the follow-up request is marked as "completed".
+		 *
+		 * Errors:
+		 *   - ErrExpiredApiKey
+		 *   - ErrExpiredAuthToken
+		 *   - ErrInternal
+		 *   - ErrInvalidAuthSignature
+		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidHeader
+		 *   - ErrInvalidParameter
+		 *   - ErrInvalidPublicKey
+		 *   - ErrInvalidRoute
+		 *   - ErrMissingHeader
+		 *   - ErrMissingParameter
+		 *   - ErrRateLimitExceeded
+		 *   - ErrUnauthorizedIPAddress
+		 */
+		async updateClientFollowUpStatusSubmitted(input: UpdateClientFollowUpStatusSubmittedInput, options?: RequestOptions) : Promise<UpdateClientFollowUpStatusSubmittedOutput> {
+			return this.command<UpdateClientFollowUpStatusSubmittedInput, UpdateClientFollowUpStatusSubmittedOutput>("update_client_follow_up_status_submitted", input, options)
 		}
 
 		/** UpdateSettlementBatchStatusSubmitted submits a settlement batch for payment
