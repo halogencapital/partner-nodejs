@@ -12,7 +12,7 @@
     "url": "https://github.com"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43",
+    "@types/node": "26",
     "tsx": "^4.7.0",
     "typescript": "^5.4.0"
   },
