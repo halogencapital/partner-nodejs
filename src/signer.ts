@@ -1,4 +1,4 @@
-import { randomBytes, createSign, createHash, KeyObject, createPrivateKey } from 'node:crypto'
+import { randomBytes, createSign, createHash, KeyObject, createPrivateKey, sign as cryptoSign } from 'node:crypto'
 import { Partner } from './client.gen'
 import { performance } from 'node:perf_hooks'
 
@@ -17,13 +17,13 @@ export default class Signer {
         try {
             this.privateKey = createPrivateKey(privateKeyPEM)
         } catch {
-            throw new Error("Private key must be either EC-256 or RSA-4096 in PEM format. Refer to https://developer.halogen.my for more information.")
+            throw new Error("Private key must be either ML-DSA-65, EC P-256 or RSA-4096 in PEM format. Refer to https://developer.halogen.my for more information.")
         }
         this.jwtTtlSeconds = jwtTtlSeconds
         this.timeoutMilliseconds = timeoutMilliseconds
         this.debug = debug
-        if (this.privateKey.asymmetricKeyType !== "ec" && this.privateKey.asymmetricKeyType !== "rsa") {
-            throw new Error("Private key must be either EC-256 or RSA-4096 in PEM format. Refer to https://developer.halogen.my for more information.")
+        if (this.privateKey.asymmetricKeyType !== "ec" && this.privateKey.asymmetricKeyType !== "rsa" && this.privateKey.asymmetricKeyType !== "ml-dsa-65") {
+            throw new Error("Private key must be either ML-DSA-65, EC P-256 or RSA-4096 in PEM format. Refer to https://developer.halogen.my for more information.")
         }
         if (this.privateKey.asymmetricKeyType === "ec" && this.privateKey.asymmetricKeyDetails?.namedCurve !== "prime256v1") {
             throw new Error("EC private key must be on prime256v1 curve. Refer to https://developer.halogen.my for more information.")
@@ -46,8 +46,9 @@ export default class Signer {
     }
 
     protected sign(path: string, body: string): string {
+        const keyType = this.privateKey.asymmetricKeyType
         const header = {
-            alg: this.privateKey.asymmetricKeyType === "ec" ? "ES256" : "RS256",
+            alg: keyType === "ml-dsa-65" ? "ML-DSA-65" : keyType === "ec" ? "ES256" : "RS256",
             typ: "JWT"
         }
         const issuedAt = Math.floor(Date.now() / 1000)
@@ -63,8 +64,15 @@ export default class Signer {
         const encodedHeader = Buffer.from(JSON.stringify(header)).toString("base64url")
         const encodedPayload = Buffer.from(JSON.stringify(payload)).toString("base64url")
         const signingString = encodedHeader + "." + encodedPayload
-        const signer = createSign("SHA256").update(signingString).end()
-        const signature = signer.sign(this.privateKey).toString('base64url')
+
+        let signature: string
+        if (keyType === "ml-dsa-65") {
+            signature = cryptoSign(null, Buffer.from(signingString), this.privateKey).toString("base64url")
+        } else {
+            const signer = createSign("SHA256").update(signingString).end()
+            signature = signer.sign(this.privateKey).toString("base64url")
+        }
+
         return signingString + "." + signature
     }
     
