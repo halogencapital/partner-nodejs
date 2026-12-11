@@ -142,7 +142,7 @@ export namespace Partner {
 		/** ListingDate is the date the asset was listed or made available. */
 		listingDate: string
 		/** ExternalURL is the URL to the asset's external page or document. */
-		externalURl: string
+		externalUrl: string
 	}
 
 	/** Bank represents a bank available for selection. */
@@ -184,7 +184,7 @@ export namespace Partner {
 		/** CreatedBy is the email address or identifier of the user who created the bank account. */
 		createdBy: string
 		/** NoteHTML contains additional bank account notes formatted as HTML. */
-		noteHTMl: string
+		noteHTML: string
 	}
 
 	/** Client represents a client referred by the MR client. */
@@ -1020,7 +1020,7 @@ export namespace Partner {
 		 *
 		 * Required.
 		 */
-		accountIDs: string[]
+		accountIds: string[]
 		/** Timeframe specifies the historical range.
 		 * Must be one of "3M", "6M", "1Y", "YTD", or "MAX".
 		 *
@@ -1115,7 +1115,7 @@ export namespace Partner {
 		/** AccountIDs filters the list of returned accounts.
 		 * If not set, all accounts associated with the client are returned.
 		 */
-		accountIDs: string[]
+		accountIds: string[]
 		/** Status filters accounts by status.
 		 * Must be one of "active" or "archived".
 		 */
@@ -1557,7 +1557,7 @@ export namespace Partner {
 		/** ListingDate specifies the date the asset was listed or made available. */
 		listingDate: string
 		/** ExternalURL is the URL to an external page containing additional information about the asset. */
-		externalURl: string
+		externalUrl: string
 	}
 
 	/** SettlementBatch represents a settlement batch. */
@@ -1653,7 +1653,7 @@ export namespace Partner {
 		 * completing the payment, if configured in the Partner Portal.
 		 * Omitted if not configured.
 		 */
-		redirectURl?: string
+		redirectUrl?: string
 	}
 
 	/** SimulateCreateBankTransferInput is the input for simulating the creation of
@@ -1808,7 +1808,7 @@ export namespace Partner {
 		 *
 		 * Required.
 		 */
-		requestIDs: string[]
+		requestIds: string[]
 	}
 
 	/** SimulateUpdateClientRequestStatusApprovedOutput is the response after
@@ -1882,7 +1882,7 @@ export namespace Partner {
 		 *
 		 * Required.
 		 */
-		batchIDs: string[]
+		batchIds: string[]
 		/** BankTransactionID is the ID of the bank transaction associated with the
 		 * settlement batches.
 		 *
