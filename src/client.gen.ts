@@ -554,6 +554,30 @@ export namespace Partner {
 		 * [conditional] Required only if the client's nationality is not "malaysia".
 		 */
 		gender?: string
+		/** Ethnicity specifies the client's ethnicity.
+		 * Value can be one of "bumiputera", "chinese", "indian" or "other".
+		 */
+		ethnicity?: string
+		/** DomesticRinggitBorrowing specifies the client's domestic ringgit borrowing status.
+		 * Value can be one of "residentWithoutDrbOrNonResidentOfMalaysia", "residentWithDRBButNotExceeded1M" or "residentWithDRBExceeded1M".
+		 */
+		domesticRinggitBorrowing?: string
+		/** TaxResidency specifies the client's tax residency status.
+		 * Value can be one of "onlyMalaysia", "multiple" or "nonMalaysia".
+		 */
+		taxResidency?: string
+		/** CountryTax specifies the country in which the client is a tax resident
+		 * outside Malaysia.
+		 *
+		 * Applicable only if TaxResidency is "multiple" or "nonMalaysia".
+		 */
+		countryTax?: string
+		/** TaxIdentificationNo is the client's tax identification number issued
+		 * by the country specified in CountryTax.
+		 *
+		 * Applicable only if TaxResidency is "multiple" or "nonMalaysia".
+		 */
+		taxIdentificationNo?: string
 		/** PermanentAddressLine1 is the first line of the client's permanent address.
 		 *
 		 * Required.
