@@ -1931,6 +1931,18 @@ export namespace Partner {
 		returnExpectations: string
 	}
 
+	/** TaxResidencyDetail represents a client's tax residency record. */
+	export interface TaxResidencyDetail {
+		/** The country of tax residency. */
+		countryTax: string
+		/** The client's tax identification number (TIN). */
+		taxIdentificationNo?: string
+		/** The reason why the tax identification number is unavailable. */
+		taxIdentificationUnavailableReason?: string
+		/** Additional details if the reason is "others". */
+		otherTaxIdentificationUnavailableReason?: string
+	}
+
 	/** UpdateClientFollowUpFieldInput is the input for updating a client follow-up field. */
 	export interface UpdateClientFollowUpFieldInput {
 		/** ClientID is the ID of the client associated with the follow-up request.
@@ -1976,6 +1988,29 @@ export namespace Partner {
 
 	/** UpdateClientFollowUpStatusSubmittedOutput is the response for a successful follow-up submission. */
 	export interface UpdateClientFollowUpStatusSubmittedOutput {
+	}
+
+	/** UpdateClientProfileInput is the input for updating a client's profile. */
+	export interface UpdateClientProfileInput {
+		/** ClientID is the ID of the client whose profile is being updated.
+		 *
+		 * Required.
+		 */
+		clientId: string
+		/** Ethnicity specifies the client's ethnicity. */
+		ethnicity?: string
+		/** DomesticRinggitBorrowing specifies the client's domestic ringgit borrowing status. */
+		domesticRinggitBorrowing?: string
+		/** TaxResidency specifies the client's tax residency status. */
+		taxResidency?: string
+		/** TaxResidencyDetails specifies additional tax residency records for the client.
+		 * Existing records are not modified.
+		 */
+		taxResidencyDetails: TaxResidencyDetail[]
+	}
+
+	/** UpdateClientProfileOutput is the response for a successful client profile update. */
+	export interface UpdateClientProfileOutput {
 	}
 
 	/** UpdateSettlementBatchStatusSubmittedInput is the input for submitting a
