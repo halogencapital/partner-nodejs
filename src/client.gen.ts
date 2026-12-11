@@ -1376,6 +1376,11 @@ export namespace Partner {
 		 * Optional.
 		 */
 		notificationTypes: string[]
+		/** StatusCodes filters events by one or more latest delivery status codes.
+		 *
+		 * Optional.
+		 */
+		statusCodes: number[]
 		/** Limit is the maximum number of events to return.
 		 * Defaults to 20, maximum 100.
 		 *
