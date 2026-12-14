@@ -959,11 +959,6 @@ export namespace Partner {
 		 * Required.
 		 */
 		id: string
-		/** ClientID is the ID of the client for whom the portfolio is being retrieved.
-		 *
-		 * Required.
-		 */
-		clientId: string
 	}
 
 	/** GetPortfolioOutput contains the requested portfolio. */
