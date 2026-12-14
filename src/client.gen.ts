@@ -1506,7 +1506,7 @@ export namespace Partner {
 		/** MinimumRedemptionAmount is the minimum amount that can be redeemed in a single request. */
 		minimumRedemptionAmount: number
 		/** List of assets and their allocations. */
-		assets: PortfolioAsset[]
+		allocations: PortfolioAsset[]
 	}
 
 	/** PortfolioAllocationPerformance represents a performance data point for a portfolio allocation. */
