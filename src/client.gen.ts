@@ -608,6 +608,31 @@ export namespace Partner {
 		 * Required.
 		 */
 		correspondenceAddressCountry: string
+		/** Ethnicity specifies the client's ethnicity.
+		 *
+		 * Required.
+		 */
+		ethnicity?: string
+		/** OtherEthnicity specifies the client's ethnicity when Ethnicity is "other".
+		 *
+		 * [conditional] Required only if Ethnicity is "other".
+		 */
+		otherEthnicity?: string
+		/** DomesticRinggitBorrowing specifies the client's domestic ringgit borrowing status.
+		 *
+		 * Required.
+		 */
+		domesticRinggitBorrowing?: string
+		/** TaxResidency specifies the client's tax residency status.
+		 *
+		 * Required.
+		 */
+		taxResidency?: string
+		/** TaxResidencyDetails specifies additional tax residency records for the client.
+		 *
+		 * [conditional] Required only if TaxResidency is "multiple" or "nonMalaysia".
+		 */
+		taxResidencyDetails: TaxResidencyDetail[]
 		/** EmploymentType specifies the client's employment type.
 		 *
 		 * Required.
@@ -2006,13 +2031,25 @@ export namespace Partner {
 
 	/** TaxResidencyDetail represents a client's tax residency record. */
 	export interface TaxResidencyDetail {
-		/** The country of tax residency. */
+		/** CountryTax specifies the country where the client is liable to pay tax.
+		 *
+		 * Required.
+		 */
 		countryTax: string
-		/** The client's tax identification number (TIN). */
+		/** TaxIdentificationNo specifies the client's tax identification number (TIN).
+		 *
+		 * [conditional] Required if the client has a TIN.
+		 */
 		taxIdentificationNo?: string
-		/** The reason why the tax identification number is unavailable. */
+		/** TaxIdentificationUnavailableReason specifies why the TIN is unavailable.
+		 *
+		 * [conditional] Required if the client does not have a TIN.
+		 */
 		taxIdentificationUnavailableReason?: string
-		/** Additional details if the reason is "others". */
+		/** OtherTaxIdentificationUnavailableReason specifies additional details if the reason is "others".
+		 *
+		 * [conditional] Required only if TaxIdentificationUnavailableReason is "others".
+		 */
 		otherTaxIdentificationUnavailableReason?: string
 	}
 
