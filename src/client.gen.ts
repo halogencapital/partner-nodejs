@@ -3549,6 +3549,28 @@ export namespace Partner {
 			return this.command<UpdateClientFollowUpStatusSubmittedInput, UpdateClientFollowUpStatusSubmittedOutput>("update_client_follow_up_status_submitted", input, options)
 		}
 
+		/** UpdateClientProfile updates a client's profile.
+		 *
+		 * Errors:
+		 *   - ErrExpiredApiKey
+		 *   - ErrExpiredAuthToken
+		 *   - ErrInsufficientAccess
+		 *   - ErrInternal
+		 *   - ErrInvalidAuthSignature
+		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidHeader
+		 *   - ErrInvalidParameter
+		 *   - ErrInvalidPublicKey
+		 *   - ErrInvalidRoute
+		 *   - ErrMissingHeader
+		 *   - ErrMissingParameter
+		 *   - ErrRateLimitExceeded
+		 *   - ErrUnauthorizedIPAddress
+		 */
+		async updateClientProfile(input: UpdateClientProfileInput, options?: RequestOptions) : Promise<UpdateClientProfileOutput> {
+			return this.command<UpdateClientProfileInput, UpdateClientProfileOutput>("update_client_profile", input, options)
+		}
+
 		/** UpdateSettlementBatchStatusSubmitted submits a settlement batch for payment
 		 * review.
 		 *
