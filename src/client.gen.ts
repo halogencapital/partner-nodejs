@@ -1817,6 +1817,56 @@ export namespace Partner {
 	export interface SimulateUpdateClientRequestStatusApprovedOutput {
 	}
 
+	/** SimulateUpdateClientRequestStatusRefundedInput is the input for simulating
+	 * a client deposit request being refunded.
+	 */
+	export interface SimulateUpdateClientRequestStatusRefundedInput {
+		/** RequestID is the ID of the deposit request to refund.
+		 *
+		 * Required.
+		 */
+		requestId: string
+		/** ToBankAccountNumber is the bank account number to which
+		 * the refund is made.
+		 *
+		 * Required.
+		 */
+		toBankAccountNumber: string
+		/** Remarks specifies additional information about the refund.
+		 *
+		 * Required.
+		 */
+		remarks: string
+	}
+
+	/** SimulateUpdateClientRequestStatusRefundedOutput is the response after
+	 * simulating a client deposit request being refunded.
+	 */
+	export interface SimulateUpdateClientRequestStatusRefundedOutput {
+	}
+
+	/** SimulateUpdateClientRequestStatusRefundingInput is the input for simulating
+	 * a client deposit request being marked as refunding.
+	 */
+	export interface SimulateUpdateClientRequestStatusRefundingInput {
+		/** RequestID is the ID of the deposit request to refund.
+		 *
+		 * Required.
+		 */
+		requestId: string
+		/** Remarks specifies the reason for refunding the deposit request.
+		 *
+		 * Required.
+		 */
+		remarks: string
+	}
+
+	/** SimulateUpdateClientRequestStatusRefundingOutput is the response after
+	 * simulating a client deposit request being marked as refunding.
+	 */
+	export interface SimulateUpdateClientRequestStatusRefundingOutput {
+	}
+
 	/** SimulateUpdateClientRequestStatusSettledInput is the input for simulating
 	 * a client deposit or withdrawal request being settled.
 	 */
@@ -1833,6 +1883,29 @@ export namespace Partner {
 	 * simulating a client deposit or withdrawal request being settled.
 	 */
 	export interface SimulateUpdateClientRequestStatusSettledOutput {
+	}
+
+	/** SimulateUpdateClientRequestStatusUnrefundedInput is the input for simulating
+	 * the reversal of a client deposit refund request.
+	 */
+	export interface SimulateUpdateClientRequestStatusUnrefundedInput {
+		/** RequestID is the ID of the deposit request for which
+		 * the refund is to be reversed.
+		 *
+		 * Required.
+		 */
+		requestId: string
+		/** Remarks specifies the reason for reversing the refund.
+		 *
+		 * Required.
+		 */
+		remarks: string
+	}
+
+	/** SimulateUpdateClientRequestStatusUnrefundedOutput is the response after
+	 * simulating the reversal of a client deposit refund request.
+	 */
+	export interface SimulateUpdateClientRequestStatusUnrefundedOutput {
 	}
 
 	/** SimulateUpdateClientStatusApprovedInput is the input for simulating
@@ -3148,6 +3221,73 @@ export namespace Partner {
 			return this.command<SimulateUpdateClientRequestStatusApprovedInput, SimulateUpdateClientRequestStatusApprovedOutput>("simulate_update_client_request_status_approved", input, options)
 		}
 
+		/** SimulateUpdateClientRequestStatusRefunded simulates completing a refund
+		 * for a client deposit request.
+		 *
+		 * To complete a refund for a deposit request:
+		 *
+		 * 1. Create a deposit request (createDepositRequest).
+		 * 2. Create a DuitNow payment (createDuitnowPayment).
+		 * 3. Complete the DuitNow payment (simulateCompleteDuitnowPayment).
+		 * 4. Mark the request as refunding (simulateUpdateClientRequestStatusRefunding).
+		 * 5. Mark the request as refunded (simulateUpdateClientRequestStatusRefunded).
+		 * 6. Receives deposit_request_refunded webhook event.
+		 *
+		 * Only one request can be processed per call.
+		 *
+		 * [info] This API is available only in the spot environment.
+		 *
+		 * Errors:
+		 *   - ErrExpiredApiKey
+		 *   - ErrExpiredAuthToken
+		 *   - ErrInternal
+		 *   - ErrInvalidAuthSignature
+		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidHeader
+		 *   - ErrInvalidPublicKey
+		 *   - ErrInvalidRoute
+		 *   - ErrMissingHeader
+		 *   - ErrMissingParameter
+		 *   - ErrRateLimitExceeded
+		 *   - ErrUnauthorizedIPAddress
+		 */
+		async simulateUpdateClientRequestStatusRefunded(input: SimulateUpdateClientRequestStatusRefundedInput, options?: RequestOptions) : Promise<SimulateUpdateClientRequestStatusRefundedOutput> {
+			return this.command<SimulateUpdateClientRequestStatusRefundedInput, SimulateUpdateClientRequestStatusRefundedOutput>("simulate_update_client_request_status_refunded", input, options)
+		}
+
+		/** SimulateUpdateClientRequestStatusRefunding simulates marking a client
+		 * deposit request as refunding.
+		 *
+		 * To initiate a refund for a deposit request:
+		 *
+		 * 1. Create a deposit request (createDepositRequest).
+		 * 2. Create a DuitNow payment (createDuitnowPayment).
+		 * 3. Complete the DuitNow payment (simulateCompleteDuitnowPayment).
+		 * 4. Mark the request as refunding (simulateUpdateClientRequestStatusRefunding).
+		 * 5. Receives deposit_request_refunding webhook event.
+		 *
+		 * Only one request can be processed per call.
+		 *
+		 * [info] This API is available only in the spot environment.
+		 *
+		 * Errors:
+		 *   - ErrExpiredApiKey
+		 *   - ErrExpiredAuthToken
+		 *   - ErrInternal
+		 *   - ErrInvalidAuthSignature
+		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidHeader
+		 *   - ErrInvalidPublicKey
+		 *   - ErrInvalidRoute
+		 *   - ErrMissingHeader
+		 *   - ErrMissingParameter
+		 *   - ErrRateLimitExceeded
+		 *   - ErrUnauthorizedIPAddress
+		 */
+		async simulateUpdateClientRequestStatusRefunding(input: SimulateUpdateClientRequestStatusRefundingInput, options?: RequestOptions) : Promise<SimulateUpdateClientRequestStatusRefundingOutput> {
+			return this.command<SimulateUpdateClientRequestStatusRefundingInput, SimulateUpdateClientRequestStatusRefundingOutput>("simulate_update_client_request_status_refunding", input, options)
+		}
+
 		/** SimulateUpdateClientRequestStatusSettled simulates settling a client deposit
 		 * or withdrawal request.
 		 *
@@ -3192,6 +3332,40 @@ export namespace Partner {
 		 */
 		async simulateUpdateClientRequestStatusSettled(input: SimulateUpdateClientRequestStatusSettledInput, options?: RequestOptions) : Promise<SimulateUpdateClientRequestStatusSettledOutput> {
 			return this.command<SimulateUpdateClientRequestStatusSettledInput, SimulateUpdateClientRequestStatusSettledOutput>("simulate_update_client_request_status_settled", input, options)
+		}
+
+		/** SimulateUpdateClientRequestStatusUnrefunded simulates cancelling
+		 * a pending refund for a client deposit request.
+		 *
+		 * To cancel a pending refund for a deposit request:
+		 *
+		 * 1. Create a deposit request (createDepositRequest).
+		 * 2. Create a DuitNow payment (createDuitnowPayment).
+		 * 3. Complete the DuitNow payment (simulateCompleteDuitnowPayment).
+		 * 4. Mark the request as refunding (simulateUpdateClientRequestStatusRefunding).
+		 * 5. Cancel the refund (simulateUpdateClientRequestStatusUnrefunded).
+		 * 6. Receives deposit_request_unrefunded webhook event.
+		 *
+		 * Only one request can be processed per call.
+		 *
+		 * [info] This API is available only in the spot environment.
+		 *
+		 * Errors:
+		 *   - ErrExpiredApiKey
+		 *   - ErrExpiredAuthToken
+		 *   - ErrInternal
+		 *   - ErrInvalidAuthSignature
+		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidHeader
+		 *   - ErrInvalidPublicKey
+		 *   - ErrInvalidRoute
+		 *   - ErrMissingHeader
+		 *   - ErrMissingParameter
+		 *   - ErrRateLimitExceeded
+		 *   - ErrUnauthorizedIPAddress
+		 */
+		async simulateUpdateClientRequestStatusUnrefunded(input: SimulateUpdateClientRequestStatusUnrefundedInput, options?: RequestOptions) : Promise<SimulateUpdateClientRequestStatusUnrefundedOutput> {
+			return this.command<SimulateUpdateClientRequestStatusUnrefundedInput, SimulateUpdateClientRequestStatusUnrefundedOutput>("simulate_update_client_request_status_unrefunded", input, options)
 		}
 
 		/** SimulateUpdateClientStatus simulates updating a client's status
