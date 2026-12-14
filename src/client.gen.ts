@@ -2176,6 +2176,7 @@ export namespace Partner {
 		 *   - ErrInvalidRoute
 		 *   - ErrMissingHeader
 		 *   - ErrMissingParameter
+		 *   - ErrOperationNotAllowed
 		 *   - ErrRateLimitExceeded
 		 *   - ErrUnauthorizedIPAddress
 		 */
@@ -2194,7 +2195,6 @@ export namespace Partner {
 		 *   - ErrAlreadyExists
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2244,7 +2244,6 @@ export namespace Partner {
 		 *   - ErrActionNotAllowedForAccountType
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2274,7 +2273,6 @@ export namespace Partner {
 		 *   - ErrDuitNowUnavailable
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2330,7 +2328,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2375,6 +2372,7 @@ export namespace Partner {
 		 *   - ErrInvalidRoute
 		 *   - ErrMissingHeader
 		 *   - ErrMissingParameter
+		 *   - ErrOperationNotAllowed
 		 *   - ErrRateLimitExceeded
 		 *   - ErrUnauthorizedIPAddress
 		 */
@@ -2422,7 +2420,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2458,6 +2455,7 @@ export namespace Partner {
 		 *   - ErrInvalidRoute
 		 *   - ErrMissingHeader
 		 *   - ErrMissingParameter
+		 *   - ErrOperationNotAllowed
 		 *   - ErrRateLimitExceeded
 		 *   - ErrUnauthorizedIPAddress
 		 */
@@ -2470,8 +2468,8 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
+		 *   - ErrInvalidAccountExperience
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
 		 *   - ErrInvalidHeader
@@ -2492,10 +2490,10 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidDateRange
 		 *   - ErrInvalidHeader
 		 *   - ErrInvalidParameter
 		 *   - ErrInvalidPublicKey
@@ -2504,7 +2502,6 @@ export namespace Partner {
 		 *   - ErrMissingParameter
 		 *   - ErrRateLimitExceeded
 		 *   - ErrUnauthorizedIPAddress
-		 *   - InvalidDateRange
 		 */
 		async getClientAccountStatement(input: GetClientAccountStatementInput, options?: QueryOptions) : Promise<GetClientAccountStatementOutput> {
 			return this.query<GetClientAccountStatementInput, GetClientAccountStatementOutput>("get_client_account_statement", input, options)
@@ -2515,7 +2512,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2561,7 +2557,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2583,7 +2578,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2604,7 +2598,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2624,11 +2617,10 @@ export namespace Partner {
 		/** ListClientAccountPortfolioAllocations lists portfolio allocation information for the specified client account.
 		 *
 		 * Errors:
-		 *   - ErrAccountNotPrivateMandate
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
+		 *   - ErrInvalidAccountExperience
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
 		 *   - ErrInvalidHeader
@@ -2648,7 +2640,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAccountExperience
 		 *   - ErrInvalidAuthSignature
@@ -2693,7 +2684,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2740,7 +2730,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2762,7 +2751,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2784,7 +2772,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2824,7 +2811,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2865,7 +2851,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAccountExperience
 		 *   - ErrInvalidAuthSignature
@@ -2887,7 +2872,6 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
@@ -2956,10 +2940,10 @@ export namespace Partner {
 		 * Errors:
 		 *   - ErrExpiredApiKey
 		 *   - ErrExpiredAuthToken
-		 *   - ErrInsufficientAccess
 		 *   - ErrInternal
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
+		 *   - ErrInvalidDateRange
 		 *   - ErrInvalidHeader
 		 *   - ErrInvalidParameter
 		 *   - ErrInvalidPublicKey
@@ -2968,7 +2952,6 @@ export namespace Partner {
 		 *   - ErrMissingParameter
 		 *   - ErrRateLimitExceeded
 		 *   - ErrUnauthorizedIPAddress
-		 *   - InvalidDateRange
 		 */
 		async listWebhookEvents(input: ListWebhookEventsInput, options?: QueryOptions) : Promise<ListWebhookEventsOutput> {
 			return this.query<ListWebhookEventsInput, ListWebhookEventsOutput>("list_webhook_events", input, options)
@@ -3448,6 +3431,7 @@ export namespace Partner {
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
 		 *   - ErrInvalidHeader
+		 *   - ErrInvalidParameter
 		 *   - ErrInvalidPublicKey
 		 *   - ErrInvalidRoute
 		 *   - ErrMissingHeader
@@ -3486,10 +3470,12 @@ export namespace Partner {
 		 *   - ErrInvalidAuthSignature
 		 *   - ErrInvalidAuthToken
 		 *   - ErrInvalidHeader
+		 *   - ErrInvalidParameter
 		 *   - ErrInvalidPublicKey
 		 *   - ErrInvalidRoute
 		 *   - ErrMissingHeader
 		 *   - ErrMissingParameter
+		 *   - ErrOperationNotAllowed
 		 *   - ErrRateLimitExceeded
 		 *   - ErrUnauthorizedIPAddress
 		 */
