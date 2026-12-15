@@ -2075,12 +2075,19 @@ export namespace Partner {
 		clientId: string
 		/** Ethnicity specifies the client's ethnicity. */
 		ethnicity?: string
+		/** OtherEthnicity specifies the client's ethnicity when Ethnicity is "other".
+		 *
+		 * [conditional] Required only if Ethnicity is "other".
+		 */
+		otherEthnicity?: string
 		/** DomesticRinggitBorrowing specifies the client's domestic ringgit borrowing status. */
 		domesticRinggitBorrowing?: string
 		/** TaxResidency specifies the client's tax residency status. */
 		taxResidency?: string
-		/** TaxResidencyDetails specifies additional tax residency records for the client.
+		/** TaxResidencyDetails specifies the client's tax residency details.
 		 * Existing records are not modified.
+		 *
+		 * [conditional] Required only if TaxResidency is "multiple" or "nonMalaysia".
 		 */
 		taxResidencyDetails: TaxResidencyDetail[]
 	}
