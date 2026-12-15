@@ -2329,9 +2329,9 @@ export namespace Partner {
 		/** CreateIndividualClient creates an individual client or returns the existing
 		 * client if one already exists.
 		 *
-		 * Halogen sends a client webhook event reflecting the client's current status.
-		 * For a newly created pending client, Halogen sends a
-		 * client_created webhook event.
+		 * Halogen sends a client_created webhook event
+		 * reflecting the client's current status. If the client already exists and is
+		 * active, Halogen also sends a client_activated webhook event.
 		 *
 		 * Errors:
 		 *   - ErrAlreadyExists
