@@ -1191,40 +1191,6 @@ export namespace Partner {
 		clientFollowUps: ClientFollowUp[]
 	}
 
-	/** ListClientsInput contains parameters for filtering and paginating clients referred by an MR client. */
-	export interface ListClientsInput {
-		/** ExactMatchCode reports whether only clients with the exact MR referral code should be returned.
-		 * If false, clients with referral codes prefixed by the MR referral code may also be returned.
-		 */
-		exactMatchCode: boolean
-		/** ToDate filters clients created on or before this date in yyyy-mm-dd format. */
-		toDate?: string
-		/** ClientType filters clients by type.
-		 * Must be one of "individual" or "corporate".
-		 */
-		clientType?: string
-		/** Status filters clients by status.
-		 * Must be one of "active", "pending", "rejected", "withdrawn", or "followup".
-		 */
-		status?: string
-		/** Limit specifies the maximum number of clients returned.
-		 * Defaults to 10.
-		 */
-		limit?: number
-		/** Offset specifies the pagination offset.
-		 * Defaults to 0. Must be a multiple of Limit.
-		 */
-		offset?: number
-	}
-
-	/** ListClientsOutput contains the list of referred clients and total count. */
-	export interface ListClientsOutput {
-		/** Total is the total number of clients matching the filters. */
-		total: number
-		/** Clients is the list of referred clients. */
-		clients: Client[]
-	}
-
 	/** ListDepositConsentsInput is the input for listing deposit consents. */
 	export interface ListDepositConsentsInput {
 		/** ClientID is the ID of the client who owns the account.
@@ -2760,27 +2726,6 @@ export namespace Partner {
 		 */
 		async listClientFollowUps(input: ListClientFollowUpsInput, options?: QueryOptions) : Promise<ListClientFollowUpsOutput> {
 			return this.query<ListClientFollowUpsInput, ListClientFollowUpsOutput>("list_client_follow_ups", input, options)
-		}
-
-		/** ListClients lists clients referred by an MR client with optional filtering, sorting and pagination.
-		 *
-		 * Errors:
-		 *   - ErrExpiredApiKey
-		 *   - ErrExpiredAuthToken
-		 *   - ErrInternal
-		 *   - ErrInvalidAuthSignature
-		 *   - ErrInvalidAuthToken
-		 *   - ErrInvalidHeader
-		 *   - ErrInvalidParameter
-		 *   - ErrInvalidPublicKey
-		 *   - ErrInvalidRoute
-		 *   - ErrMissingHeader
-		 *   - ErrMissingParameter
-		 *   - ErrRateLimitExceeded
-		 *   - ErrUnauthorizedIPAddress
-		 */
-		async listClients(input: ListClientsInput, options?: QueryOptions) : Promise<ListClientsOutput> {
-			return this.query<ListClientsInput, ListClientsOutput>("list_clients", input, options)
 		}
 
 		/** ListDepositConsents lists the consent items required for creating a deposit request.
