@@ -1936,6 +1936,8 @@ export namespace Partner {
 	 * successfully simulating a client status update.
 	 */
 	export interface SimulateUpdateClientStatusOutput {
+		/** ChangeRequestID is the unique identifier of the change request. */
+		changeRequestId: string
 	}
 
 	/** SimulateUpdateSettlementBatchStatusApprovedInput is the input for simulating
