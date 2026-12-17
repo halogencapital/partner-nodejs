@@ -1728,7 +1728,7 @@ export namespace Partner {
 		clientId: string
 		/** AccountID is the ID of the client's account.
 		 *
-		 * Required.
+		 * Deprecated.
 		 */
 		accountId: string
 		/** BankAccountNumber is the bank account number whose verification failed.
@@ -1755,7 +1755,7 @@ export namespace Partner {
 		clientId: string
 		/** AccountID is the ID of the client's account.
 		 *
-		 * Required.
+		 * Deprecated.
 		 */
 		accountId: string
 		/** BankAccountNumber is the bank account number to verify.
